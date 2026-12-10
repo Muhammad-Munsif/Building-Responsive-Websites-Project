@@ -921,7 +921,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const status = document.getElementById('userStatus')?.value;
                 if (!name || !email) {
                     feedback.innerHTML =
-                    '<span style="color:var(--danger);">All fields required!</span>'; return;
+                        '<span style="color:var(--danger);">All fields required!</span>'; return;
                 }
                 if (editId) updateUser(parseInt(editId), { name, email, role, status });
                 else addUser({ name, email, role, status });
@@ -931,7 +931,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const status = document.getElementById('orderStatus')?.value;
                 if (!customer || !amount) {
                     feedback.innerHTML =
-                    '<span style="color:var(--danger);">All fields required!</span>'; return;
+                        '<span style="color:var(--danger);">All fields required!</span>'; return;
                 }
                 if (editId) updateOrder(parseInt(editId), { customer, amount, status });
                 else addOrder({ customer, amount, status });
