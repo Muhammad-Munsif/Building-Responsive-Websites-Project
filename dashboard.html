@@ -1,280 +1,328 @@
 <!doctype html>
 <html lang="en" class="scroll-smooth">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Dashboard • Nexus</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Dashboard • Nexus</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: { extend: {
-        colors: { primary: { DEFAULT:'#4361ee', light:'#6c8cff' }, secondary:'#f72585', accent:'#4cc9f0',
-                  success:'#06d6a0', warning:'#ffbe0b', danger:'#ef476f' },
-        fontFamily: { sans:['Inter','system-ui','sans-serif'] },
-        boxShadow: { soft:'0 4px 12px rgba(0,0,0,.05)', lift:'0 12px 40px rgba(0,0,0,.10)' },
-      }},
-    };
-  </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { DEFAULT: '#4361ee', light: '#6c8cff' }, secondary: '#f72585', accent: '#4cc9f0',
+                        success: '#06d6a0', warning: '#ffbe0b', danger: '#ef476f'
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    boxShadow: { soft: '0 4px 12px rgba(0,0,0,.05)', lift: '0 12px 40px rgba(0,0,0,.10)' },
+                }
+            },
+        };
+    </script>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/nexus.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/nexus.css" />
 </head>
 
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 pt-16 transition-colors duration-300 overflow-x-hidden">
+<body
+    class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 pt-16 transition-colors duration-300 overflow-x-hidden">
 
-  <!-- ============================================================ HEADER -->
-  <header class="fixed top-0 inset-x-0 h-16 z-50 flex items-center bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 shadow-sm">
-    <div class="max-w-full w-full px-4 sm:px-6 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <button id="sidebarToggle" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar"
-                class="lg:hidden w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm">
-          <i class="fas fa-bars"></i>
-        </button>
-        <a href="index.html" class="text-2xl font-extrabold tracking-tight bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">
-          Nexus<span class="text-slate-500">.</span>
-        </a>
-      </div>
+    <!-- ============================================================ HEADER -->
+    <header
+        class="fixed top-0 inset-x-0 h-16 z-50 flex items-center bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-full w-full px-4 sm:px-6 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button id="sidebarToggle" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar"
+                    class="lg:hidden w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <a href="index.html"
+                    class="text-2xl font-extrabold tracking-tight bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">
+                    Nexus<span class="text-slate-500">.</span>
+                </a>
+            </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="themeToggle" aria-label="Toggle theme"
-                class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm hover:scale-105 transition">
-          <i class="fas fa-moon"></i>
-        </button>
-        <button id="logoutBtn"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-primary to-secondary shadow-md hover:-translate-y-0.5 transition">
-          <i class="fas fa-right-from-bracket"></i>
-          <span class="hidden sm:inline">Logout</span>
-        </button>
-      </div>
-    </div>
-  </header>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="themeToggle" aria-label="Toggle theme"
+                    class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm hover:scale-105 transition">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="logoutBtn"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-primary to-secondary shadow-md hover:-translate-y-0.5 transition">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-  <!-- ============================================================ SIDEBAR -->
-  <aside id="sidebar"
-         class="fixed top-16 bottom-0 left-0 w-64 z-40 bg-slate-950 border-r border-slate-800 p-4 overflow-y-auto
+    <!-- ============================================================ SIDEBAR -->
+    <aside id="sidebar" class="fixed top-16 bottom-0 left-0 w-64 z-40 bg-slate-950 border-r border-slate-800 p-4 overflow-y-auto
                 -translate-x-full lg:translate-x-0 transition-transform duration-300
                 data-[open=true]:translate-x-0">
-    <div class="flex items-center gap-3 p-3 mb-6 rounded-xl bg-white/5">
-      <span id="userAvatar" class="w-11 h-11 rounded-full bg-gradient-to-br from-primary to-secondary text-white font-bold flex items-center justify-center">U</span>
-      <div class="min-w-0">
-        <div id="userNameDisplay" class="text-white font-semibold text-sm truncate">User</div>
-        <div class="text-xs text-slate-500">Administrator</div>
-      </div>
-    </div>
-
-    <div class="text-[0.65rem] font-semibold uppercase tracking-wider text-slate-500 px-3 mb-2">Menu</div>
-    <nav class="space-y-1" id="sidebarNav">
-      <button data-panel="overview" class="nav-item active">
-        <i class="fas fa-gauge-high"></i><span>Overview</span>
-      </button>
-      <button data-panel="users" class="nav-item">
-        <i class="fas fa-users"></i><span>Users</span>
-        <span id="userCount" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-white/10">4</span>
-      </button>
-      <button data-panel="orders" class="nav-item">
-        <i class="fas fa-shopping-cart"></i><span>Orders</span>
-        <span id="orderCount" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-white/10">4</span>
-      </button>
-      <button data-panel="reports" class="nav-item">
-        <i class="fas fa-file-lines"></i><span>Reports</span>
-        <span id="reportCount" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-white/10">5</span>
-      </button>
-    </nav>
-  </aside>
-
-  <div id="sidebarOverlay" class="fixed inset-0 top-16 bg-black/40 z-30 hidden lg:hidden"></div>
-
-  <!-- ============================================================ MAIN -->
-  <main class="lg:ml-64 pt-16 min-h-screen">
-    <div class="p-4 sm:p-6 lg:p-8">
-
-      <!-- OVERVIEW -->
-      <section data-panel-content="overview" class="page-panel">
-        <h1 class="text-2xl font-bold mb-1">Dashboard Overview</h1>
-        <p class="text-slate-500 text-sm mb-6">Welcome back. Here's what's happening.</p>
-
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
-          <div class="stat-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
-            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center mb-3"><i class="fas fa-users"></i></div>
-            <div class="text-2xl font-bold" id="statTotalUsers">0</div>
-            <div class="text-sm text-slate-500">Total users</div>
-          </div>
-          <div class="stat-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
-            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-success to-accent text-white flex items-center justify-center mb-3"><i class="fas fa-user-check"></i></div>
-            <div class="text-2xl font-bold" id="statActiveUsers">0</div>
-            <div class="text-sm text-slate-500">Active users</div>
-          </div>
-          <div class="stat-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
-            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-warning to-secondary text-white flex items-center justify-center mb-3"><i class="fas fa-cart-shopping"></i></div>
-            <div class="text-2xl font-bold" id="dashOrders">0</div>
-            <div class="text-sm text-slate-500">Total orders</div>
-          </div>
-          <div class="stat-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
-            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-accent to-primary text-white flex items-center justify-center mb-3"><i class="fas fa-dollar-sign"></i></div>
-            <div class="text-2xl font-bold" id="dashRevenue">$0</div>
-            <div class="text-sm text-slate-500">Revenue</div>
-          </div>
-        </div>
-
-        <div class="grid gap-4 lg:grid-cols-2">
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
-            <h3 class="font-bold mb-3">Recent activity</h3>
-            <ul id="activityList" class="space-y-3 text-sm"></ul>
-          </div>
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
-            <h3 class="font-bold mb-3">Quick actions</h3>
-            <div class="grid grid-cols-2 gap-3">
-              <button onclick="document.querySelector('[data-panel=users]').click()" class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary transition text-left">
-                <i class="fas fa-user-plus text-xl mb-2 block"></i>
-                <span class="text-sm font-medium">Manage users</span>
-              </button>
-              <button onclick="document.querySelector('[data-panel=orders]').click()" class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary transition text-left">
-                <i class="fas fa-cart-plus text-xl mb-2 block"></i>
-                <span class="text-sm font-medium">View orders</span>
-              </button>
-              <button onclick="document.querySelector('[data-panel=reports]').click()" class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary transition text-left">
-                <i class="fas fa-file-circle-plus text-xl mb-2 block"></i>
-                <span class="text-sm font-medium">New report</span>
-              </button>
-              <a href="index.html" class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary transition text-left">
-                <i class="fas fa-house text-xl mb-2 block"></i>
-                <span class="text-sm font-medium">Back to site</span>
-              </a>
+        <div class="flex items-center gap-3 p-3 mb-6 rounded-xl bg-white/5">
+            <span id="userAvatar"
+                class="w-11 h-11 rounded-full bg-gradient-to-br from-primary to-secondary text-white font-bold flex items-center justify-center">U</span>
+            <div class="min-w-0">
+                <div id="userNameDisplay" class="text-white font-semibold text-sm truncate">User</div>
+                <div class="text-xs text-slate-500">Administrator</div>
             </div>
-          </div>
         </div>
-      </section>
 
-      <!-- USERS -->
-      <section data-panel-content="users" class="page-panel hidden">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h1 class="text-2xl font-bold mb-1">Users</h1>
-            <p class="text-slate-500 text-sm">Manage registered users</p>
-          </div>
-          <button onclick="openAddModal('user')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">
-            <i class="fas fa-plus"></i> Add user
-          </button>
-        </div>
-        <div class="flex flex-wrap gap-2 mb-4">
-          <input id="userSearch" oninput="filterTable('user')" placeholder="Search users..." class="flex-1 min-w-[200px] px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary" />
-          <select id="userFilter" onchange="filterTable('user')" class="px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary">
-            <option value="all">All statuses</option>
-            <option value="active">Active</option>
-            <option value="pending">Pending</option>
-            <option value="inactive">Inactive</option>
-          </select>
-        </div>
-        <div class="overflow-x-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
-          <table class="min-w-full text-sm">
-            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-              <tr>
-                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('user','name')">Name <i class="fas fa-sort text-xs ml-1"></i></th>
-                <th class="px-4 py-3 text-left">Email</th>
-                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('user','role')">Role <i class="fas fa-sort text-xs ml-1"></i></th>
-                <th class="px-4 py-3 text-left">Status</th>
-                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('user','joined')">Joined <i class="fas fa-sort text-xs ml-1"></i></th>
-                <th class="px-4 py-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="userTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
-          </table>
-        </div>
-      </section>
+        <div class="text-[0.65rem] font-semibold uppercase tracking-wider text-slate-500 px-3 mb-2">Menu</div>
+        <nav class="space-y-1" id="sidebarNav">
+            <button data-panel="overview" class="nav-item active">
+                <i class="fas fa-gauge-high"></i><span>Overview</span>
+            </button>
+            <button data-panel="users" class="nav-item">
+                <i class="fas fa-users"></i><span>Users</span>
+                <span id="userCount" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-white/10">4</span>
+            </button>
+            <button data-panel="orders" class="nav-item">
+                <i class="fas fa-shopping-cart"></i><span>Orders</span>
+                <span id="orderCount" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-white/10">4</span>
+            </button>
+            <button data-panel="reports" class="nav-item">
+                <i class="fas fa-file-lines"></i><span>Reports</span>
+                <span id="reportCount" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-white/10">5</span>
+            </button>
+        </nav>
+    </aside>
 
-      <!-- ORDERS -->
-      <section data-panel-content="orders" class="page-panel hidden">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h1 class="text-2xl font-bold mb-1">Orders</h1>
-            <p class="text-slate-500 text-sm">Track and manage orders</p>
-          </div>
-          <button onclick="openAddModal('order')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">
-            <i class="fas fa-plus"></i> Add order
-          </button>
-        </div>
-        <div class="flex flex-wrap gap-2 mb-4">
-          <input id="orderSearch" oninput="filterTable('order')" placeholder="Search orders..." class="flex-1 min-w-[200px] px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary" />
-          <select id="orderFilter" onchange="filterTable('order')" class="px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary">
-            <option value="all">All statuses</option>
-            <option value="completed">Completed</option>
-            <option value="pending">Pending</option>
-            <option value="cancelled">Cancelled</option>
-          </select>
-        </div>
-        <div class="overflow-x-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
-          <table class="min-w-full text-sm">
-            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-              <tr>
-                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('order','id')">Order <i class="fas fa-sort text-xs ml-1"></i></th>
-                <th class="px-4 py-3 text-left">Customer</th>
-                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('order','amount')">Amount <i class="fas fa-sort text-xs ml-1"></i></th>
-                <th class="px-4 py-3 text-left">Status</th>
-                <th class="px-4 py-3 text-left">Date</th>
-                <th class="px-4 py-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="orderTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
-          </table>
-        </div>
-      </section>
+    <div id="sidebarOverlay" class="fixed inset-0 top-16 bg-black/40 z-30 hidden lg:hidden"></div>
 
-      <!-- REPORTS -->
-      <section data-panel-content="reports" class="page-panel hidden">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h1 class="text-2xl font-bold mb-1">Reports</h1>
-            <p class="text-slate-500 text-sm">Generate and manage reports</p>
-          </div>
-          <button onclick="openAddModal('report')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">
-            <i class="fas fa-plus"></i> New report
-          </button>
+    <!-- ============================================================ MAIN -->
+    <main class="lg:ml-64 pt-16 min-h-screen">
+        <div class="p-4 sm:p-6 lg:p-8">
+
+            <!-- OVERVIEW -->
+            <section data-panel-content="overview" class="page-panel">
+                <h1 class="text-2xl font-bold mb-1">Dashboard Overview</h1>
+                <p class="text-slate-500 text-sm mb-6">Welcome back. Here's what's happening.</p>
+
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+                    <div
+                        class="stat-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
+                        <div
+                            class="w-11 h-11 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center mb-3">
+                            <i class="fas fa-users"></i></div>
+                        <div class="text-2xl font-bold" id="statTotalUsers">0</div>
+                        <div class="text-sm text-slate-500">Total users</div>
+                    </div>
+                    <div
+                        class="stat-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
+                        <div
+                            class="w-11 h-11 rounded-full bg-gradient-to-br from-success to-accent text-white flex items-center justify-center mb-3">
+                            <i class="fas fa-user-check"></i></div>
+                        <div class="text-2xl font-bold" id="statActiveUsers">0</div>
+                        <div class="text-sm text-slate-500">Active users</div>
+                    </div>
+                    <div
+                        class="stat-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
+                        <div
+                            class="w-11 h-11 rounded-full bg-gradient-to-br from-warning to-secondary text-white flex items-center justify-center mb-3">
+                            <i class="fas fa-cart-shopping"></i></div>
+                        <div class="text-2xl font-bold" id="dashOrders">0</div>
+                        <div class="text-sm text-slate-500">Total orders</div>
+                    </div>
+                    <div
+                        class="stat-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
+                        <div
+                            class="w-11 h-11 rounded-full bg-gradient-to-br from-accent to-primary text-white flex items-center justify-center mb-3">
+                            <i class="fas fa-dollar-sign"></i></div>
+                        <div class="text-2xl font-bold" id="dashRevenue">$0</div>
+                        <div class="text-sm text-slate-500">Revenue</div>
+                    </div>
+                </div>
+
+                <div class="grid gap-4 lg:grid-cols-2">
+                    <div
+                        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
+                        <h3 class="font-bold mb-3">Recent activity</h3>
+                        <ul id="activityList" class="space-y-3 text-sm"></ul>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-soft">
+                        <h3 class="font-bold mb-3">Quick actions</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="document.querySelector('[data-panel=users]').click()"
+                                class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary transition text-left">
+                                <i class="fas fa-user-plus text-xl mb-2 block"></i>
+                                <span class="text-sm font-medium">Manage users</span>
+                            </button>
+                            <button onclick="document.querySelector('[data-panel=orders]').click()"
+                                class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary transition text-left">
+                                <i class="fas fa-cart-plus text-xl mb-2 block"></i>
+                                <span class="text-sm font-medium">View orders</span>
+                            </button>
+                            <button onclick="document.querySelector('[data-panel=reports]').click()"
+                                class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary transition text-left">
+                                <i class="fas fa-file-circle-plus text-xl mb-2 block"></i>
+                                <span class="text-sm font-medium">New report</span>
+                            </button>
+                            <a href="index.html"
+                                class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary transition text-left">
+                                <i class="fas fa-house text-xl mb-2 block"></i>
+                                <span class="text-sm font-medium">Back to site</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- USERS -->
+            <section data-panel-content="users" class="page-panel hidden">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h1 class="text-2xl font-bold mb-1">Users</h1>
+                        <p class="text-slate-500 text-sm">Manage registered users</p>
+                    </div>
+                    <button onclick="openAddModal('user')"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">
+                        <i class="fas fa-plus"></i> Add user
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <input id="userSearch" oninput="filterTable('user')" placeholder="Search users..."
+                        class="flex-1 min-w-[200px] px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary" />
+                    <select id="userFilter" onchange="filterTable('user')"
+                        class="px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary">
+                        <option value="all">All statuses</option>
+                        <option value="active">Active</option>
+                        <option value="pending">Pending</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div
+                    class="overflow-x-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
+                    <table class="min-w-full text-sm">
+                        <thead class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            <tr>
+                                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('user','name')">Name
+                                    <i class="fas fa-sort text-xs ml-1"></i></th>
+                                <th class="px-4 py-3 text-left">Email</th>
+                                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('user','role')">Role
+                                    <i class="fas fa-sort text-xs ml-1"></i></th>
+                                <th class="px-4 py-3 text-left">Status</th>
+                                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('user','joined')">
+                                    Joined <i class="fas fa-sort text-xs ml-1"></i></th>
+                                <th class="px-4 py-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ORDERS -->
+            <section data-panel-content="orders" class="page-panel hidden">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h1 class="text-2xl font-bold mb-1">Orders</h1>
+                        <p class="text-slate-500 text-sm">Track and manage orders</p>
+                    </div>
+                    <button onclick="openAddModal('order')"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">
+                        <i class="fas fa-plus"></i> Add order
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <input id="orderSearch" oninput="filterTable('order')" placeholder="Search orders..."
+                        class="flex-1 min-w-[200px] px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary" />
+                    <select id="orderFilter" onchange="filterTable('order')"
+                        class="px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary">
+                        <option value="all">All statuses</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div
+                    class="overflow-x-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
+                    <table class="min-w-full text-sm">
+                        <thead class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            <tr>
+                                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('order','id')">Order
+                                    <i class="fas fa-sort text-xs ml-1"></i></th>
+                                <th class="px-4 py-3 text-left">Customer</th>
+                                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('order','amount')">
+                                    Amount <i class="fas fa-sort text-xs ml-1"></i></th>
+                                <th class="px-4 py-3 text-left">Status</th>
+                                <th class="px-4 py-3 text-left">Date</th>
+                                <th class="px-4 py-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- REPORTS -->
+            <section data-panel-content="reports" class="page-panel hidden">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h1 class="text-2xl font-bold mb-1">Reports</h1>
+                        <p class="text-slate-500 text-sm">Generate and manage reports</p>
+                    </div>
+                    <button onclick="openAddModal('report')"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">
+                        <i class="fas fa-plus"></i> New report
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <input id="reportSearch" oninput="filterTable('report')" placeholder="Search reports..."
+                        class="flex-1 min-w-[200px] px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary" />
+                    <select id="reportFilter" onchange="filterTable('report')"
+                        class="px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary">
+                        <option value="all">All statuses</option>
+                        <option value="ready">Ready</option>
+                        <option value="generating">Generating</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                </div>
+                <div
+                    class="overflow-x-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
+                    <table class="min-w-full text-sm">
+                        <thead class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            <tr>
+                                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('report','name')">Name
+                                    <i class="fas fa-sort text-xs ml-1"></i></th>
+                                <th class="px-4 py-3 text-left">Type</th>
+                                <th class="px-4 py-3 text-left">Generated</th>
+                                <th class="px-4 py-3 text-left">Status</th>
+                                <th class="px-4 py-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </section>
         </div>
-        <div class="flex flex-wrap gap-2 mb-4">
-          <input id="reportSearch" oninput="filterTable('report')" placeholder="Search reports..." class="flex-1 min-w-[200px] px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary" />
-          <select id="reportFilter" onchange="filterTable('report')" class="px-4 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm outline-none focus:border-primary">
-            <option value="all">All statuses</option>
-            <option value="ready">Ready</option>
-            <option value="generating">Generating</option>
-            <option value="failed">Failed</option>
-          </select>
+    </main>
+
+    <!-- Toast container -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-[70] flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- ============================================================ GENERIC MODAL -->
+    <div id="formModal"
+        class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lift w-full max-w-md p-6 relative">
+            <button type="button" onclick="closeFormModal()"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white">
+                <i class="fas fa-xmark text-xl"></i>
+            </button>
+            <h3 id="formModalTitle" class="text-xl font-bold mb-4">Modal</h3>
+            <form id="formModalBody" class="space-y-3"></form>
         </div>
-        <div class="overflow-x-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
-          <table class="min-w-full text-sm">
-            <thead class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-              <tr>
-                <th class="px-4 py-3 text-left cursor-pointer" onclick="sortTable('report','name')">Name <i class="fas fa-sort text-xs ml-1"></i></th>
-                <th class="px-4 py-3 text-left">Type</th>
-                <th class="px-4 py-3 text-left">Generated</th>
-                <th class="px-4 py-3 text-left">Status</th>
-                <th class="px-4 py-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="reportTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
-          </table>
-        </div>
-      </section>
     </div>
-  </main>
 
-  <!-- Toast container -->
-  <div id="toastContainer" class="fixed top-20 right-4 z-[70] flex flex-col gap-2 max-w-sm"></div>
-
-  <!-- ============================================================ GENERIC MODAL -->
-  <div id="formModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lift w-full max-w-md p-6 relative">
-      <button type="button" onclick="closeFormModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white">
-        <i class="fas fa-xmark text-xl"></i>
-      </button>
-      <h3 id="formModalTitle" class="text-xl font-bold mb-4">Modal</h3>
-      <form id="formModalBody" class="space-y-3"></form>
-    </div>
-  </div>
-
-  <script src="assets/js/nexus.js" defer></script>
-  <script src="assets/js/dashboard.js" defer></script>
+    <script src="assets/js/nexus.js" defer></script>
+    <script src="assets/js/dashboard.js" defer></script>
 </body>
+
 </html>
