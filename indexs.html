@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Nexus – premium business theme with modern design & authentication" />
+  <title>Nexus • Premium Business Suite</title>
+
+  <!-- Tailwind CDN (dev). Replace with compiled build for production. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary:   { DEFAULT: '#4361ee', light: '#6c8cff', dark: '#3451d1' },
+            secondary: '#f72585',
+            accent:    '#4cc9f0',
+            success:   '#06d6a0',
+            warning:   '#ffbe0b',
+            danger:    '#ef476f',
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          boxShadow: {
+            soft: '0 4px 12px rgba(0,0,0,.05)',
+            lift: '0 12px 40px rgba(0,0,0,.10)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/nexus.css" />
+</head>
+
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 pt-16 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- ============================================================ HEADER -->
+  <header class="fixed top-0 inset-x-0 h-16 z-50 flex items-center bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-8 flex items-center justify-between gap-4">
+
+      <a href="index.html" class="text-2xl font-extrabold tracking-tight bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent shrink-0">
+        Nexus<span class="text-slate-500">.</span>
+      </a>
+
+      <!-- Nav — mobile drawer toggled via data-open -->
+      <nav id="mainNav"
+           class="flex items-center gap-1
+                  max-md:fixed max-md:top-16 max-md:inset-x-3 max-md:flex-col max-md:items-stretch
+                  max-md:bg-white max-md:dark:bg-slate-900 max-md:rounded-2xl max-md:p-4
+                  max-md:shadow-lift max-md:border max-md:border-slate-200 max-md:dark:border-slate-800
+                  max-md:-translate-y-[150%] max-md:opacity-0 max-md:pointer-events-none
+                  max-md:transition-all max-md:duration-300 max-md:z-40
+                  data-[open=true]:max-md:translate-y-0 data-[open=true]:max-md:opacity-100 data-[open=true]:max-md:pointer-events-auto">
+        <a href="#home"         class="nav-link">Home</a>
+        <a href="#features"     class="nav-link">Features</a>
+        <a href="#services"     class="nav-link">Services</a>
+        <a href="#testimonials" class="nav-link">Testimonials</a>
+        <a href="#team"         class="nav-link">Team</a>
+        <a href="#pricing"      class="nav-link">Pricing</a>
+        <a href="#faq"          class="nav-link">FAQ</a>
+        <a href="#contact"      class="nav-link">Contact</a>
+        <a href="dashboard.html" class="px-5 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-primary to-secondary shadow-sm hover:-translate-y-0.5 transition">
+          <i class="fas fa-th-large mr-2"></i>Dashboard
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeToggle" aria-label="Toggle theme"
+                class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm hover:scale-105 transition">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button id="loginBtn"
+                class="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-br from-primary to-secondary shadow-md hover:-translate-y-0.5 transition">
+          <i class="fas fa-user"></i> Login
+        </button>
+        <button id="mobileToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"
+                class="md:hidden w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================ HERO -->
+    <section id="home" class="relative overflow-hidden py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 grid md:grid-cols-2 gap-12 items-center">
+        <div class="text-center md:text-left">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-br from-primary to-secondary mb-4">v2.0</span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-5">
+            Build something<br>
+            <span class="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">extraordinary</span>
+          </h1>
+          <p class="text-lg text-slate-600 dark:text-slate-300 max-w-lg mx-auto md:mx-0 mb-8">
+            Digital experiences that inspire, perform, and adapt — your brand deserves the edge.
+          </p>
+          <a href="#features" class="inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-white bg-gradient-to-br from-primary to-secondary shadow-md hover:-translate-y-1 hover:shadow-lift transition">
+            <i class="fas fa-wand-magic-sparkles"></i> Explore now
+          </a>
+        </div>
+        <div class="flex justify-center">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234361ee'/%3E%3Cstop offset='100%25' stop-color='%23f72585'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' rx='24' fill='url(%23g)' opacity='0.12'/%3E%3Ccircle cx='300' cy='200' r='80' fill='%234361ee' opacity='0.8'/%3E%3Ctext x='300' y='215' font-size='34' fill='white' text-anchor='middle' font-family='Inter' font-weight='700' dy='.3em'%3ENexus%3C/text%3E%3C/svg%3E"
+               alt="Nexus hero visual"
+               class="w-full max-w-lg rounded-3xl shadow-lift" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ FEATURES -->
+    <section id="features" class="py-16 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-br from-primary to-secondary mb-3">Features</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+            Core <span class="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">capabilities</span>
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 max-w-xl mx-auto">Everything you need to scale and shine.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal feature-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift hover:border-primary transition">
+            <div class="text-4xl mb-3 bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent"><i class="fas fa-rocket"></i></div>
+            <h3 class="text-lg font-bold mb-1">Lightning speed</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Optimized stack, instant loads, zero waiting.</p>
+          </div>
+          <div class="reveal feature-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift hover:border-primary transition">
+            <div class="text-4xl mb-3 bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent"><i class="fas fa-mobile-alt"></i></div>
+            <h3 class="text-lg font-bold mb-1">Fluid responsive</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Pixel perfect on any screen.</p>
+          </div>
+          <div class="reveal feature-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift hover:border-primary transition">
+            <div class="text-4xl mb-3 bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent"><i class="fas fa-palette"></i></div>
+            <h3 class="text-lg font-bold mb-1">Themable</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Dark/light, custom colors, your brand identity.</p>
+          </div>
+          <div class="reveal feature-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift hover:border-primary transition">
+            <div class="text-4xl mb-3 bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent"><i class="fas fa-shield-halved"></i></div>
+            <h3 class="text-lg font-bold mb-1">Secure core</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Built-in best practices & protection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ STATS -->
+    <section class="py-12 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div><div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">17k+</div><div class="text-sm text-slate-500">Happy clients</div></div>
+        <div><div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">99%</div><div class="text-sm text-slate-500">Uptime</div></div>
+        <div><div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">24/7</div><div class="text-sm text-slate-500">Priority support</div></div>
+        <div><div class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">150+</div><div class="text-sm text-slate-500">Experts</div></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ SERVICES -->
+    <section id="services" class="py-16 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-br from-primary to-secondary mb-3">Services</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+            What we <span class="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">deliver</span>
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 max-w-xl mx-auto">We deliver across domains with precision and care.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal service-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift hover:border-primary transition">
+            <i class="fas fa-code text-4xl text-primary mb-3 block"></i>
+            <h3 class="text-lg font-bold mb-1">Web dev</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">React, Vue, Laravel — clean code, fast delivery.</p>
+          </div>
+          <div class="reveal service-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift hover:border-primary transition">
+            <i class="fas fa-mobile-screen-button text-4xl text-primary mb-3 block"></i>
+            <h3 class="text-lg font-bold mb-1">Mobile apps</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Native & cross-platform, buttery UX.</p>
+          </div>
+          <div class="reveal service-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift hover:border-primary transition">
+            <i class="fas fa-cloud text-4xl text-primary mb-3 block"></i>
+            <h3 class="text-lg font-bold mb-1">Cloud infra</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">AWS, Azure, auto-scaling, secure.</p>
+          </div>
+          <div class="reveal service-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift hover:border-primary transition">
+            <i class="fas fa-chart-line text-4xl text-primary mb-3 block"></i>
+            <h3 class="text-lg font-bold mb-1">Growth marketing</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">SEO, content, convert — data driven.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ TESTIMONIALS -->
+    <section id="testimonials" class="py-16 md:py-20 bg-white dark:bg-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-br from-primary to-secondary mb-3">Testimonials</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+            Trusted by <span class="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">teams</span>
+          </h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="reveal testimonial-card bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-soft hover:shadow-lift transition">
+            <p class="text-slate-700 dark:text-slate-200 mb-4 leading-relaxed">"Nexus brought our vision to life. The attention to detail is unmatched."</p>
+            <div class="flex items-center gap-3">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='30' fill='%234361ee'/%3E%3Ctext x='30' y='40' fill='white' text-anchor='middle' font-size='22' dy='.3em'%3EA%3C/text%3E%3C/svg%3E" alt="Alex Rivera" class="w-12 h-12 rounded-full" />
+              <div><strong class="block text-sm">Alex Rivera</strong><span class="text-xs text-slate-500">CEO, TechFlow</span></div>
+            </div>
+          </div>
+          <div class="reveal testimonial-card bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-soft hover:shadow-lift transition">
+            <p class="text-slate-700 dark:text-slate-200 mb-4 leading-relaxed">"Our revenue increased 45% after the redesign. Simply brilliant."</p>
+            <div class="flex items-center gap-3">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='30' fill='%23f72585'/%3E%3Ctext x='30' y='40' fill='white' text-anchor='middle' font-size='22' dy='.3em'%3EM%3C/text%3E%3C/svg%3E" alt="Maya Chen" class="w-12 h-12 rounded-full" />
+              <div><strong class="block text-sm">Maya Chen</strong><span class="text-xs text-slate-500">Founder, Bloom</span></div>
+            </div>
+          </div>
+          <div class="reveal testimonial-card bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-soft hover:shadow-lift transition">
+            <p class="text-slate-700 dark:text-slate-200 mb-4 leading-relaxed">"Support is phenomenal — they really care about our success."</p>
+            <div class="flex items-center gap-3">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='30' fill='%234cc9f0'/%3E%3Ctext x='30' y='40' fill='white' text-anchor='middle' font-size='22' dy='.3em'%3EJ%3C/text%3E%3C/svg%3E" alt="James Wright" class="w-12 h-12 rounded-full" />
+              <div><strong class="block text-sm">James Wright</strong><span class="text-xs text-slate-500">CTO, Solstice</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ TEAM -->
+    <section id="team" class="py-16 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-br from-primary to-secondary mb-3">Team</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+            Meet the <span class="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">experts</span>
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 max-w-xl mx-auto">Passionate people behind the scenes.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 text-center">
+          <div class="reveal team-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift transition">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%234361ee'/%3E%3Ctext x='60' y='80' fill='white' text-anchor='middle' font-size='48' dy='.3em'%3EJD%3C/text%3E%3C/svg%3E" alt="John Doe" class="w-20 h-20 rounded-full mx-auto mb-3" />
+            <h3 class="font-bold">John Doe</h3>
+            <p class="text-sm text-primary font-semibold mb-2">Founder &amp; CEO</p>
+            <div class="flex justify-center gap-2 text-slate-400">
+              <a href="#" class="hover:text-primary transition"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="hover:text-primary transition"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="reveal team-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift transition">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%23f72585'/%3E%3Ctext x='60' y='80' fill='white' text-anchor='middle' font-size='48' dy='.3em'%3ESM%3C/text%3E%3C/svg%3E" alt="Sarah Miles" class="w-20 h-20 rounded-full mx-auto mb-3" />
+            <h3 class="font-bold">Sarah Miles</h3>
+            <p class="text-sm text-primary font-semibold mb-2">Creative Director</p>
+            <div class="flex justify-center gap-2 text-slate-400">
+              <a href="#" class="hover:text-primary transition"><i class="fab fa-behance"></i></a>
+              <a href="#" class="hover:text-primary transition"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+          <div class="reveal team-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift transition">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%234cc9f0'/%3E%3Ctext x='60' y='80' fill='white' text-anchor='middle' font-size='48' dy='.3em'%3EAK%3C/text%3E%3C/svg%3E" alt="Alex Kim" class="w-20 h-20 rounded-full mx-auto mb-3" />
+            <h3 class="font-bold">Alex Kim</h3>
+            <p class="text-sm text-primary font-semibold mb-2">Lead Engineer</p>
+            <div class="flex justify-center gap-2 text-slate-400">
+              <a href="#" class="hover:text-primary transition"><i class="fab fa-github"></i></a>
+              <a href="#" class="hover:text-primary transition"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="reveal team-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-soft hover:-translate-y-1 hover:shadow-lift transition">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%2306d6a0'/%3E%3Ctext x='60' y='80' fill='white' text-anchor='middle' font-size='48' dy='.3em'%3EER%3C/text%3E%3C/svg%3E" alt="Elena Rios" class="w-20 h-20 rounded-full mx-auto mb-3" />
+            <h3 class="font-bold">Elena Rios</h3>
+            <p class="text-sm text-primary font-semibold mb-2">Customer Success</p>
+            <div class="flex justify-center gap-2 text-slate-400">
+              <a href="#" class="hover:text-primary transition"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="hover:text-primary transition"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ PRICING -->
+    <section id="pricing" class="py-16 md:py-20 bg-white dark:bg-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-br from-primary to-secondary mb-3">Pricing</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+            Choose your <span class="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">plan</span>
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 max-w-xl mx-auto">Flexible options for every stage.</p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
+          <div class="reveal pricing-card bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-8 shadow-soft hover:-translate-y-1 hover:shadow-lift transition">
+            <h3 class="font-bold text-xl">Starter</h3>
+            <div class="text-5xl font-extrabold my-4 bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">$29<small class="text-base text-slate-400 font-medium">/mo</small></div>
+            <ul class="space-y-2 mb-6 text-sm text-slate-600 dark:text-slate-300">
+              <li><i class="fas fa-check-circle text-success mr-2"></i>5 projects</li>
+              <li><i class="fas fa-check-circle text-success mr-2"></i>10 GB storage</li>
+              <li><i class="fas fa-check-circle text-success mr-2"></i>Basic support</li>
+            </ul>
+            <a href="#" class="block text-center px-5 py-2.5 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">Get started</a>
+          </div>
+          <div class="reveal pricing-card relative bg-slate-50 dark:bg-slate-800 border-2 border-primary rounded-2xl p-8 shadow-lift hover:-translate-y-1 transition">
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold uppercase text-white bg-gradient-to-br from-primary to-secondary">Most popular</span>
+            <h3 class="font-bold text-xl">Professional</h3>
+            <div class="text-5xl font-extrabold my-4 bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">$79<small class="text-base text-slate-400 font-medium">/mo</small></div>
+            <ul class="space-y-2 mb-6 text-sm text-slate-600 dark:text-slate-300">
+              <li><i class="fas fa-check-circle text-success mr-2"></i>Unlimited projects</li>
+              <li><i class="fas fa-check-circle text-success mr-2"></i>100 GB storage</li>
+              <li><i class="fas fa-check-circle text-success mr-2"></i>Priority support 24/7</li>
+            </ul>
+            <a href="#" class="block text-center px-5 py-2.5 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">Start free trial</a>
+          </div>
+          <div class="reveal pricing-card bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-8 shadow-soft hover:-translate-y-1 hover:shadow-lift transition">
+            <h3 class="font-bold text-xl">Enterprise</h3>
+            <div class="text-5xl font-extrabold my-4 bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">$199<small class="text-base text-slate-400 font-medium">/mo</small></div>
+            <ul class="space-y-2 mb-6 text-sm text-slate-600 dark:text-slate-300">
+              <li><i class="fas fa-check-circle text-success mr-2"></i>Unlimited everything</li>
+              <li><i class="fas fa-check-circle text-success mr-2"></i>Custom SLA</li>
+              <li><i class="fas fa-check-circle text-success mr-2"></i>Dedicated manager</li>
+            </ul>
+            <a href="#" class="block text-center px-5 py-2.5 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">Contact sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ FAQ -->
+    <section id="faq" class="py-16 md:py-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-br from-primary to-secondary mb-3">FAQ</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+            Frequently <span class="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">asked</span>
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300">Got questions? We have answers.</p>
+        </div>
+        <div class="space-y-3">
+          <div class="faq-item bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-5 transition-all">
+            <div class="faq-question flex items-center justify-between py-4 cursor-pointer font-semibold select-none">
+              <span>What makes Nexus different?</span>
+              <i class="fas fa-chevron-down text-primary transition-transform"></i>
+            </div>
+            <div class="faq-answer text-sm text-slate-600 dark:text-slate-400">We combine cutting-edge design with enterprise-grade performance, all while keeping it intuitive and fully customizable.</div>
+          </div>
+          <div class="faq-item bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-5 transition-all">
+            <div class="faq-question flex items-center justify-between py-4 cursor-pointer font-semibold select-none">
+              <span>Can I switch plans later?</span>
+              <i class="fas fa-chevron-down text-primary transition-transform"></i>
+            </div>
+            <div class="faq-answer text-sm text-slate-600 dark:text-slate-400">Absolutely. You can upgrade or downgrade anytime from your dashboard — changes apply immediately.</div>
+          </div>
+          <div class="faq-item bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-5 transition-all">
+            <div class="faq-question flex items-center justify-between py-4 cursor-pointer font-semibold select-none">
+              <span>Do you offer custom development?</span>
+              <i class="fas fa-chevron-down text-primary transition-transform"></i>
+            </div>
+            <div class="faq-answer text-sm text-slate-600 dark:text-slate-400">Yes, our enterprise plan includes tailored development. Reach out to discuss your needs.</div>
+          </div>
+          <div class="faq-item bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-5 transition-all">
+            <div class="faq-question flex items-center justify-between py-4 cursor-pointer font-semibold select-none">
+              <span>Is there a free trial?</span>
+              <i class="fas fa-chevron-down text-primary transition-transform"></i>
+            </div>
+            <div class="faq-answer text-sm text-slate-600 dark:text-slate-400">We offer a 14-day free trial on the Professional plan — no credit card required.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CONTACT -->
+    <section id="contact" class="py-16 md:py-20 bg-white dark:bg-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-br from-primary to-secondary mb-3">Contact</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+            Get in <span class="bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">touch</span>
+          </h2>
+        </div>
+        <div class="grid gap-10 md:grid-cols-2 max-w-4xl mx-auto">
+          <div class="space-y-5">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center"><i class="fas fa-location-dot"></i></span>
+              <span class="text-sm">226 Market St, San Francisco, CA</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center"><i class="fas fa-phone"></i></span>
+              <span class="text-sm">+1 (888) 867-5309</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center"><i class="fas fa-envelope"></i></span>
+              <span class="text-sm">hello@nexus.digital</span>
+            </div>
+          </div>
+          <form id="quickContact" class="space-y-3">
+            <input type="text" id="contactName" placeholder="Your name" required
+                   class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
+            <input type="email" id="contactEmail" placeholder="Email address" required
+                   class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
+            <textarea id="contactMsg" rows="4" placeholder="How can we help?" required
+                      class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"></textarea>
+            <button type="submit" class="w-full px-5 py-3 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">
+              Send message <i class="fas fa-paper-plane ml-1"></i>
+            </button>
+            <div id="formFeedback" class="text-center text-sm font-medium min-h-[1.25rem]"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid gap-10 md:grid-cols-3 mb-10">
+        <div>
+          <h3 class="text-white font-bold mb-3">Nexus</h3>
+          <p class="text-sm text-slate-500 mb-4">Modern digital solutions</p>
+          <div class="flex gap-2">
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-white font-bold mb-3">Product</h3>
+          <ul class="space-y-1.5 text-sm">
+            <li><a href="#features" class="hover:text-white transition">Features</a></li>
+            <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+            <li><a href="#faq" class="hover:text-white transition">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-white font-bold mb-3">Company</h3>
+          <ul class="space-y-1.5 text-sm">
+            <li><a href="#team" class="hover:text-white transition">Team</a></li>
+            <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+            <li><a href="#" class="hover:text-white transition">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="text-center text-xs text-slate-600 pt-6 border-t border-slate-800">
+        &copy; 2025 Nexus — built for tomorrow
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top"
+          class="back-to-top" type="button"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- ============================================================ LOGIN MODAL -->
+  <div id="loginModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lift w-full max-w-md p-6 relative">
+      <button type="button" data-close-modal="loginModal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white">
+        <i class="fas fa-xmark text-xl"></i>
+      </button>
+      <h3 class="text-2xl font-bold mb-5">Welcome back</h3>
+      <form id="loginForm" class="space-y-3">
+        <input type="email" id="loginEmail" placeholder="Email address" required
+               class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
+        <input type="password" id="loginPassword" placeholder="Password" required
+               class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
+        <div id="loginMessage" class="text-sm min-h-[1.25rem]"></div>
+        <button type="submit" class="w-full px-5 py-3 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">
+          Login <i class="fas fa-right-to-bracket ml-1"></i>
+        </button>
+      </form>
+      <p class="text-center text-sm text-slate-500 mt-4">
+        Don't have an account? <a href="#" id="showSignupLink" class="text-primary font-semibold">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================ SIGNUP MODAL -->
+  <div id="signupModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lift w-full max-w-md p-6 relative">
+      <button type="button" data-close-modal="signupModal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white">
+        <i class="fas fa-xmark text-xl"></i>
+      </button>
+      <h3 class="text-2xl font-bold mb-5">Create account</h3>
+      <form id="signupForm" class="space-y-3">
+        <input type="text" id="signupName" placeholder="Full name" required
+               class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
+        <input type="email" id="signupEmail" placeholder="Email address" required
+               class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
+        <input type="password" id="signupPassword" placeholder="Password (min 6)" required
+               class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition" />
+        <div id="signupMessage" class="text-sm min-h-[1.25rem]"></div>
+        <button type="submit" class="w-full px-5 py-3 rounded-full text-white font-semibold bg-gradient-to-br from-primary to-secondary hover:-translate-y-0.5 transition">
+          Sign up <i class="fas fa-user-plus ml-1"></i>
+        </button>
+      </form>
+      <p class="text-center text-sm text-slate-500 mt-4">
+        Already have an account? <a href="#" id="showLoginLink" class="text-primary font-semibold">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="assets/js/nexus.js" defer></script>
+</body>
+</html>
