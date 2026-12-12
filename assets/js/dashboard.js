@@ -144,7 +144,6 @@
         </td>
       </tr>`).join('');
   }
-
   /* ---------- RENDER: REPORTS ---------- */
   function renderReports() {
     const tbody = document.getElementById('reportTableBody');
@@ -157,7 +156,6 @@
       const matchF = filter === 'all' || r.status.toLowerCase() === filter;
       return matchQ && matchF;
     });
-
     if (!list.length) {
       tbody.innerHTML = `<tr><td colspan="5" class="empty-state">
         <i class="fas fa-file-lines text-3xl mb-2 block opacity-30"></i>
@@ -165,7 +163,6 @@
       </td></tr>`;
       return;
     }
-
     tbody.innerHTML = list.map((r) => `
       <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
         <td class="px-4 py-3 font-medium">${r.name}</td>
@@ -186,7 +183,6 @@
         </td>
       </tr>`).join('');
   }
-
   /* ---------- STATS & ACTIVITY ---------- */
   function updateStats() {
     const users = DB.get('users');
@@ -201,7 +197,6 @@
     set('dashUsers', users.length);
     set('dashOrders', orders.length);
     set('dashRevenue', '$' + orders.reduce((s, o) => s + Number(o.amount), 0).toFixed(0));
-
     const badges = {
       userCount: users.length,
       orderCount: orders.length,
@@ -209,7 +204,6 @@
     };
     Object.entries(badges).forEach(([id, v]) => set(id, v));
   }
-
   function updateActivity() {
     const list = document.getElementById('activityList');
     if (!list) return;
@@ -236,7 +230,6 @@
     DB.set('activity', activities.slice(0, 30));
     updateActivity();
   }
-
   function renderAll() {
     renderUsers();
     renderOrders();
@@ -244,7 +237,6 @@
     updateStats();
     updateActivity();
   }
-
   /* ---------- SORT ---------- */
   const sortState = {
     user: { key: 'name', asc: true },
@@ -269,20 +261,16 @@
     DB.set(coll, arr);
     renderAll();
   };
-
   window.filterTable = function () { renderAll(); };
-
   /* ---------- FORM MODAL ---------- */
   let editingType = null;
   let editingId = null;
-
   window.openAddModal = function (type) {
     editingType = type;
     editingId = null;
     const title = document.getElementById('formModalTitle');
     const body = document.getElementById('formModalBody');
     const modal = document.getElementById('formModal');
-
     const fields = getFormFields(type, {});
     title.textContent =
       type === 'user' ? 'Add user' :
@@ -293,12 +281,10 @@
          <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-full border border-slate-300 dark:border-slate-700 text-sm">Cancel</button>
          <button type="submit" class="px-4 py-2 rounded-full bg-gradient-to-br from-primary to-secondary text-white text-sm font-semibold">Save</button>
        </div>`;
-
     body.onsubmit = (e) => {
       e.preventDefault();
       submitForm(type, null);
     };
-
     modal.classList.remove('hidden');
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
