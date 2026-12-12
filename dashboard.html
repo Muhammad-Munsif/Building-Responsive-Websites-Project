@@ -1,11 +1,9 @@
 <!doctype html>
 <html lang="en" class="scroll-smooth">
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <title>Dashboard • Nexus</title>
-
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -22,16 +20,12 @@
             },
         };
     </script>
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/nexus.css" />
 </head>
-
-<body
-    class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 pt-16 transition-colors duration-300 overflow-x-hidden">
-
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 pt-16 transition-colors duration-300 overflow-x-hidden">
     <!-- ============================================================ HEADER -->
     <header
         class="fixed top-0 inset-x-0 h-16 z-50 flex items-center bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 shadow-sm">
@@ -46,7 +40,6 @@
                     Nexus<span class="text-slate-500">.</span>
                 </a>
             </div>
-
             <div class="flex items-center gap-2 shrink-0">
                 <button id="themeToggle" aria-label="Toggle theme"
                     class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm hover:scale-105 transition">
@@ -60,7 +53,6 @@
             </div>
         </div>
     </header>
-
     <!-- ============================================================ SIDEBAR -->
     <aside id="sidebar" class="fixed top-16 bottom-0 left-0 w-64 z-40 bg-slate-950 border-r border-slate-800 p-4 overflow-y-auto
                 -translate-x-full lg:translate-x-0 transition-transform duration-300
@@ -73,7 +65,6 @@
                 <div class="text-xs text-slate-500">Administrator</div>
             </div>
         </div>
-
         <div class="text-[0.65rem] font-semibold uppercase tracking-wider text-slate-500 px-3 mb-2">Menu</div>
         <nav class="space-y-1" id="sidebarNav">
             <button data-panel="overview" class="nav-item active">
@@ -93,13 +84,10 @@
             </button>
         </nav>
     </aside>
-
     <div id="sidebarOverlay" class="fixed inset-0 top-16 bg-black/40 z-30 hidden lg:hidden"></div>
-
     <!-- ============================================================ MAIN -->
     <main class="lg:ml-64 pt-16 min-h-screen">
         <div class="p-4 sm:p-6 lg:p-8">
-
             <!-- OVERVIEW -->
             <section data-panel-content="overview" class="page-panel">
                 <h1 class="text-2xl font-bold mb-1">Dashboard Overview</h1>
@@ -174,7 +162,6 @@
                     </div>
                 </div>
             </section>
-
             <!-- USERS -->
             <section data-panel-content="users" class="page-panel hidden">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -218,7 +205,6 @@
                     </table>
                 </div>
             </section>
-
             <!-- ORDERS -->
             <section data-panel-content="orders" class="page-panel hidden">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -261,7 +247,6 @@
                     </table>
                 </div>
             </section>
-
             <!-- REPORTS -->
             <section data-panel-content="reports" class="page-panel hidden">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -304,10 +289,8 @@
             </section>
         </div>
     </main>
-
     <!-- Toast container -->
     <div id="toastContainer" class="fixed top-20 right-4 z-[70] flex flex-col gap-2 max-w-sm"></div>
-
     <!-- ============================================================ GENERIC MODAL -->
     <div id="formModal"
         class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
@@ -320,9 +303,7 @@
             <form id="formModalBody" class="space-y-3"></form>
         </div>
     </div>
-
     <script src="assets/js/nexus.js" defer></script>
     <script src="assets/js/dashboard.js" defer></script>
 </body>
-
 </html>
