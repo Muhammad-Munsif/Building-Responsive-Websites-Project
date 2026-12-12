@@ -303,14 +303,12 @@
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
   };
-
   window.editRecord = function (type, id) {
     editingType = type;
     editingId = id;
     const coll = type === 'user' ? 'users' : type === 'order' ? 'orders' : 'reports';
     const record = DB.get(coll).find((r) => r.id === id);
     if (!record) return;
-
     const title = document.getElementById('formModalTitle');
     const body = document.getElementById('formModalBody');
     const modal = document.getElementById('formModal');
@@ -331,7 +329,6 @@
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
   };
-
   window.closeFormModal = function () {
     const m = document.getElementById('formModal');
     m.classList.add('hidden');
@@ -340,7 +337,6 @@
     editingType = null;
     editingId = null;
   };
-
   function getFormFields(type, r) {
     const inp = (name, label, value = '', type = 'text', required = true) => `
       <label class="block">
@@ -348,7 +344,6 @@
         <input name="${name}" type="${type}" value="${value}" ${required ? 'required' : ''}
           class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primary outline-none transition" />
       </label>`;
-
     if (type === 'user') {
       return inp('name', 'Full name', r.name || '') +
              inp('email', 'Email', r.email || '', 'email') +
@@ -384,7 +379,6 @@
               </select>
             </label>`;
   }
-
   function submitForm(type, id) {
     const form = document.getElementById('formModalBody');
     const data = Object.fromEntries(new FormData(form).entries());
@@ -437,7 +431,6 @@
     closeFormModal();
     renderAll();
   }
-
   /* ---------- DELETE ---------- */
   window.deleteUser = function (id) {
     if (!confirm('Delete this user?')) return;
@@ -459,7 +452,6 @@
     renderAll();
     toast('Report deleted', 'warning');
   };
-
   /* ---------- SEED ONCE ---------- */
   if (DB.get('users').length === 0) {
     DB.set('users', [
@@ -496,7 +488,6 @@
       { text: 'Report <strong>Q1 Sales Summary</strong> ready', time: 'Yesterday' },
     ]);
   }
-
   /* ---------- BOOT ---------- */
   renderAll();
 })();
