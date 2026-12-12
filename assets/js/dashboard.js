@@ -5,7 +5,6 @@
 (function () {
   'use strict';
   if (!document.getElementById('userTableBody')) return;
-
   /* ---------- STORAGE ---------- */
   const DB = {
     get(key, fallback = []) {
@@ -24,7 +23,6 @@
       return cur;
     },
   };
-
   /* ---------- TOAST ---------- */
   function toast(message, type = 'success') {
     const container = document.getElementById('toastContainer');
@@ -47,7 +45,6 @@
     setTimeout(() => el.remove(), 4000);
   }
   window.showToast = toast;
-
   /* ---------- HELPERS ---------- */
   const statusBadge = (status) => {
     const map = {
@@ -57,7 +54,6 @@
     };
     return `<span class="badge-status ${map[status.toLowerCase()] || 'warning'}">${status}</span>`;
   };
-
   /* ---------- RENDER: USERS ---------- */
   function renderUsers() {
     const tbody = document.getElementById('userTableBody');
@@ -70,7 +66,6 @@
       const matchF = filter === 'all' || u.status.toLowerCase() === filter;
       return matchQ && matchF;
     });
-
     if (!list.length) {
       tbody.innerHTML = `<tr><td colspan="6" class="empty-state">
         <i class="fas fa-users text-3xl mb-2 block opacity-30"></i>
@@ -78,7 +73,6 @@
       </td></tr>`;
       return;
     }
-
     tbody.innerHTML = list.map((u) => `
       <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
         <td class="px-4 py-3">
@@ -103,7 +97,6 @@
         </td>
       </tr>`).join('');
   }
-
   /* ---------- RENDER: ORDERS ---------- */
   function renderOrders() {
     const tbody = document.getElementById('orderTableBody');
@@ -116,7 +109,6 @@
       const matchF = filter === 'all' || o.status.toLowerCase() === filter;
       return matchQ && matchF;
     });
-
     if (!list.length) {
       tbody.innerHTML = `<tr><td colspan="6" class="empty-state">
         <i class="fas fa-cart-shopping text-3xl mb-2 block opacity-30"></i>
@@ -124,7 +116,6 @@
       </td></tr>`;
       return;
     }
-
     tbody.innerHTML = list.map((o) => `
       <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
         <td class="px-4 py-3 font-bold">#${o.id}</td>
