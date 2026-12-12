@@ -163,10 +163,10 @@
         <td class="px-4 py-3">
           <div class="action-btn-group">
             ${r.status === 'Ready'
-              ? `<button class="btn-view" onclick="showToast('Downloading ${r.name}','success')" aria-label="Download">
+        ? `<button class="btn-view" onclick="showToast('Downloading ${r.name}','success')" aria-label="Download">
                    <i class="fas fa-download"></i>
                  </button>`
-              : ''}
+        : ''}
             <button class="btn-delete" onclick="deleteReport(${r.id})" aria-label="Delete">
               <i class="fas fa-trash"></i>
             </button>
@@ -265,7 +265,7 @@
     const fields = getFormFields(type, {});
     title.textContent =
       type === 'user' ? 'Add user' :
-      type === 'order' ? 'Add order' : 'New report';
+        type === 'order' ? 'Add order' : 'New report';
     body.innerHTML =
       fields +
       `<div class="flex justify-end gap-2 pt-2">
@@ -291,7 +291,7 @@
     const modal = document.getElementById('formModal');
     title.textContent =
       type === 'user' ? 'Edit user' :
-      type === 'order' ? 'Edit order' : 'Edit report';
+        type === 'order' ? 'Edit order' : 'Edit report';
     body.innerHTML =
       getFormFields(type, record) +
       `<div class="flex justify-end gap-2 pt-2">
@@ -323,36 +323,36 @@
       </label>`;
     if (type === 'user') {
       return inp('name', 'Full name', r.name || '') +
-             inp('email', 'Email', r.email || '', 'email') +
-             `<label class="block"><span class="text-sm font-medium mb-1 block">Role</span>
+        inp('email', 'Email', r.email || '', 'email') +
+        `<label class="block"><span class="text-sm font-medium mb-1 block">Role</span>
                 <select name="role" class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none">
                   ${['Admin', 'Editor', 'Viewer'].map((role) =>
-                    `<option ${r.role === role ? 'selected' : ''}>${role}</option>`).join('')}
+          `<option ${r.role === role ? 'selected' : ''}>${role}</option>`).join('')}
                 </select>
               </label>
               <label class="block"><span class="text-sm font-medium mb-1 block">Status</span>
                 <select name="status" class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none">
                   ${['Active', 'Pending', 'Inactive'].map((st) =>
-                    `<option ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            `<option ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                 </select>
               </label>`;
     }
     if (type === 'order') {
       return inp('customer', 'Customer', r.customer || '') +
-             inp('amount', 'Amount ($)', r.amount || '', 'number') +
-             `<label class="block"><span class="text-sm font-medium mb-1 block">Status</span>
+        inp('amount', 'Amount ($)', r.amount || '', 'number') +
+        `<label class="block"><span class="text-sm font-medium mb-1 block">Status</span>
                 <select name="status" class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none">
                   ${['Pending', 'Completed', 'Cancelled'].map((st) =>
-                    `<option ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+          `<option ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                 </select>
               </label>`;
     }
     // report
     return inp('name', 'Report name', r.name || '') +
-           `<label class="block"><span class="text-sm font-medium mb-1 block">Type</span>
+      `<label class="block"><span class="text-sm font-medium mb-1 block">Type</span>
               <select name="type" class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none">
                 ${['Sales', 'Analytics', 'Financial', 'Survey', 'Operations'].map((t) =>
-                  `<option ${r.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+        `<option ${r.type === t ? 'selected' : ''}>${t}</option>`).join('')}
               </select>
             </label>`;
   }
@@ -432,36 +432,36 @@
   /* ---------- SEED ONCE ---------- */
   if (DB.get('users').length === 0) {
     DB.set('users', [
-      { id: 1, name: 'John Doe',    email: 'john@nexus.digital',  role: 'Admin',  status: 'Active',   joined: 'Jan 15, 2025' },
-      { id: 2, name: 'Sarah Miles', email: 'sarah@nexus.digital', role: 'Editor', status: 'Active',   joined: 'Feb 3, 2025'  },
-      { id: 3, name: 'Alex Kim',    email: 'alex@nexus.digital',  role: 'Viewer', status: 'Pending',  joined: 'Mar 10, 2025' },
-      { id: 4, name: 'Elena Rios',  email: 'elena@nexus.digital', role: 'Editor', status: 'Inactive', joined: 'Apr 22, 2025' },
+      { id: 1, name: 'John Doe', email: 'john@nexus.digital', role: 'Admin', status: 'Active', joined: 'Jan 15, 2025' },
+      { id: 2, name: 'Sarah Miles', email: 'sarah@nexus.digital', role: 'Editor', status: 'Active', joined: 'Feb 3, 2025' },
+      { id: 3, name: 'Alex Kim', email: 'alex@nexus.digital', role: 'Viewer', status: 'Pending', joined: 'Mar 10, 2025' },
+      { id: 4, name: 'Elena Rios', email: 'elena@nexus.digital', role: 'Editor', status: 'Inactive', joined: 'Apr 22, 2025' },
     ]);
     localStorage.setItem('nexus_users_nextId', 5);
   }
   if (DB.get('orders').length === 0) {
     DB.set('orders', [
-      { id: 1284, customer: 'John Doe',    amount: 245,  status: 'Completed', date: 'Today, 2:30 PM' },
-      { id: 1283, customer: 'Sarah Miles', amount: 89.5, status: 'Pending',   date: 'Today, 11:15 AM' },
-      { id: 1282, customer: 'Alex Kim',    amount: 1250, status: 'Completed', date: 'Yesterday, 4:45 PM' },
-      { id: 1281, customer: 'Elena Rios',  amount: 430,  status: 'Cancelled', date: 'Yesterday, 9:20 AM' },
+      { id: 1284, customer: 'John Doe', amount: 245, status: 'Completed', date: 'Today, 2:30 PM' },
+      { id: 1283, customer: 'Sarah Miles', amount: 89.5, status: 'Pending', date: 'Today, 11:15 AM' },
+      { id: 1282, customer: 'Alex Kim', amount: 1250, status: 'Completed', date: 'Yesterday, 4:45 PM' },
+      { id: 1281, customer: 'Elena Rios', amount: 430, status: 'Cancelled', date: 'Yesterday, 9:20 AM' },
     ]);
     localStorage.setItem('nexus_orders_nextId', 1285);
   }
   if (DB.get('reports').length === 0) {
     DB.set('reports', [
-      { id: 1, name: 'Q1 Sales Summary',   type: 'Sales',      generated: 'Apr 1, 2025',  status: 'Ready' },
-      { id: 2, name: 'User Growth Report', type: 'Analytics',  generated: 'Mar 28, 2025', status: 'Ready' },
-      { id: 3, name: 'Revenue Breakdown',  type: 'Financial',  generated: '-',            status: 'Generating' },
-      { id: 4, name: 'Customer Feedback',  type: 'Survey',     generated: 'Mar 25, 2025', status: 'Ready' },
-      { id: 5, name: 'Inventory Status',   type: 'Operations', generated: '-',            status: 'Failed' },
+      { id: 1, name: 'Q1 Sales Summary', type: 'Sales', generated: 'Apr 1, 2025', status: 'Ready' },
+      { id: 2, name: 'User Growth Report', type: 'Analytics', generated: 'Mar 28, 2025', status: 'Ready' },
+      { id: 3, name: 'Revenue Breakdown', type: 'Financial', generated: '-', status: 'Generating' },
+      { id: 4, name: 'Customer Feedback', type: 'Survey', generated: 'Mar 25, 2025', status: 'Ready' },
+      { id: 5, name: 'Inventory Status', type: 'Operations', generated: '-', status: 'Failed' },
     ]);
     localStorage.setItem('nexus_reports_nextId', 6);
   }
   if (DB.get('activity').length === 0) {
     DB.set('activity', [
       { text: 'Order <strong>#1284</strong> completed', time: 'Today, 2:35 PM' },
-      { text: 'User <strong>Alex Kim</strong> joined',  time: 'Today, 11:10 AM' },
+      { text: 'User <strong>Alex Kim</strong> joined', time: 'Today, 11:10 AM' },
       { text: 'Report <strong>Q1 Sales Summary</strong> ready', time: 'Yesterday' },
     ]);
   }
