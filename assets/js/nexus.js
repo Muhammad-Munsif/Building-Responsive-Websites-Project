@@ -602,7 +602,7 @@
       root.classList.remove('dark');
     }
     localStorage.setItem('nexus-theme', isDark ? 'dark' : 'light');
-    
+
     if (themeToggle) {
       themeToggle.innerHTML = isDark
         ? '<i class="fas fa-sun"></i>'
