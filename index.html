@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
@@ -18,7 +17,6 @@
    Shared styles for index.html and dashboard.html
    Dark mode fully supported
    ============================================================ */
-
         /* ----- DESIGN TOKENS ----- */
         :root {
             --primary: #4361ee;
@@ -55,7 +53,6 @@
             --header-height: 72px;
             --sidebar-width: 260px;
         }
-
         [data-theme="dark"] {
             --bg-body: #080c18;
             --bg-surface: #111927;
@@ -73,14 +70,12 @@
             --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
             --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.7);
         }
-
         /* ----- BASE ----- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
             font-family: "Inter", -apple-system, system-ui, sans-serif;
             background: var(--bg-body);
@@ -91,12 +86,10 @@
             padding-top: var(--header-height);
             -webkit-font-smoothing: antialiased;
         }
-
         a {
             text-decoration: none;
             color: inherit;
         }
-
         /* ----- HEADER / NAVBAR ----- */
         .main-header {
             position: fixed;
@@ -113,7 +106,6 @@
             transition: background 0.3s, border-color 0.3s;
             box-shadow: var(--shadow-sm);
         }
-
         .main-header .container {
             display: flex;
             align-items: center;
@@ -123,7 +115,6 @@
             margin: 0 auto;
             padding: 0 32px;
         }
-
         .logo {
             font-size: 1.6rem;
             font-weight: 800;
@@ -138,12 +129,10 @@
             gap: 4px;
             flex-shrink: 0;
         }
-
         .logo span {
             background: none;
             -webkit-text-fill-color: var(--text-secondary);
         }
-
         .main-nav ul {
             display: flex;
             gap: 4px;
@@ -152,7 +141,6 @@
             padding: 0;
             align-items: center;
         }
-
         .main-nav a {
             color: var(--text-secondary);
             font-weight: 500;
@@ -163,33 +151,28 @@
             font-size: 0.9rem;
             white-space: nowrap;
         }
-
         .main-nav a:hover {
             background: var(--gradient-prime);
             color: #fff;
             box-shadow: var(--shadow-sm);
             transform: translateY(-1px);
         }
-
         .main-nav a.dashboard-link {
             background: var(--gradient-prime);
             color: #fff;
             font-weight: 600;
             padding: 8px 20px;
         }
-
         .main-nav a.dashboard-link:hover {
             transform: translateY(-2px);
             box-shadow: var(--shadow-md);
         }
-
         .header-controls {
             display: flex;
             gap: 10px;
             align-items: center;
             flex-shrink: 0;
         }
-
         .theme-toggle,
         .mobile-menu-toggle,
         .mobile-toggle {
@@ -207,19 +190,16 @@
             transition: all 0.2s ease;
             box-shadow: var(--shadow-sm);
         }
-
         .theme-toggle:hover {
             background: var(--gradient-prime);
             color: white;
             border-color: transparent;
             transform: scale(1.04);
         }
-
         .mobile-menu-toggle,
         .mobile-toggle {
             display: none;
         }
-
         .btn-login {
             background: var(--gradient-prime);
             color: #fff;
@@ -235,7 +215,6 @@
             gap: 8px;
             box-shadow: 0 2px 8px rgba(67, 97, 238, 0.25);
         }
-
         .btn-login:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(67, 97, 238, 0.3);
