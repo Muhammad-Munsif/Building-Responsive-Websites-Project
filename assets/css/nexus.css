@@ -97,15 +97,12 @@
 .dark .badge-status.success {
   color: #34d399;
 }
-
 .dark .badge-status.warning {
   color: #fbbf24;
 }
-
 .dark .badge-status.danger {
   color: #f87171;
 }
-
 /* Avatars */
 .user-avatar-sm {
   width: 32px;
@@ -120,14 +117,12 @@
   background: linear-gradient(135deg, #4361ee, #f72585);
   flex-shrink: 0;
 }
-
 /* Buttons */
 .action-btn-group {
   display: flex;
   gap: 0.25rem;
   justify-content: flex-end;
 }
-
 .action-btn-group button,
 .action-btn-group a {
   padding: 0.25rem 0.65rem;
@@ -137,32 +132,26 @@
   cursor: pointer;
   transition: all 0.2s ease;
 }
-
 .btn-edit {
   background: rgba(67, 97, 238, .1);
   color: #4361ee;
 }
-
 .btn-edit:hover {
   background: #4361ee;
   color: #fff;
 }
-
 .btn-delete {
   background: rgba(239, 71, 111, .1);
   color: #ef476f;
 }
-
 .btn-delete:hover {
   background: #ef476f;
   color: #fff;
 }
-
 .btn-view {
   background: rgba(6, 214, 160, .1);
   color: #059669;
 }
-
 .btn-view:hover {
   background: #06d6a0;
   color: #fff;
