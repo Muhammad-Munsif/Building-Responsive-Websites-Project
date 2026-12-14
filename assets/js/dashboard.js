@@ -38,7 +38,7 @@
 
   /* ---------- CHARTS ---------- */
   let orderChartInstance = null;
-  
+
   function initChart() {
     const ctx = document.getElementById('orderChart');
     if (!ctx) return;
@@ -74,7 +74,7 @@
   }
 
   // Expose to nexus.js for theme toggle updates
-  window.updateChartTheme = function(isDark) {
+  window.updateChartTheme = function (isDark) {
     if (orderChartInstance) {
       const textColor = isDark ? '#cbd5e1' : '#475569';
       orderChartInstance.options.plugins.legend.labels.color = textColor;
@@ -186,7 +186,7 @@
     const orders = DB.get('orders');
     const reports = DB.get('reports');
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    
+
     set('statTotalUsers', users.length);
     set('statActiveUsers', users.filter((u) => u.status === 'Active').length);
     set('dashOrders', orders.length);
@@ -201,14 +201,14 @@
     if (!list) return;
     const activities = DB.get('activity', []);
     if (!activities.length) { list.innerHTML = '<li class="text-slate-400 text-sm">No recent activity yet.</li>'; return; }
-    
+
     list.innerHTML = activities.slice(0, 6).map((a) => `
         <li class="flex items-start gap-3">
           <span class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></span>
           <div><div>${a.text}</div><div class="text-xs text-slate-400">${a.time}</div></div>
         </li>`).join('');
   }
-  
+
   function addActivity(text) {
     const activities = DB.get('activity', []);
     activities.unshift({ text, time: new Date().toLocaleString() });
@@ -227,7 +227,7 @@
 
   /* ---------- SORT & FILTER ---------- */
   const sortState = { user: { key: 'name', asc: true }, order: { key: 'id', asc: true }, report: { key: 'name', asc: true } };
-  
+
   window.sortTable = function (type, key) {
     if (!sortState[type]) return;
     if (sortState[type].key === key) sortState[type].asc = !sortState[type].asc;
@@ -282,7 +282,7 @@
     const title = document.getElementById('formModalTitle');
     const body = document.getElementById('formModalBody');
     const modal = document.getElementById('formModal');
-    
+
     title.textContent = type === 'user' ? 'Edit user' : type === 'order' ? 'Edit order' : 'Edit report';
     body.innerHTML = `
       ${getFormFields(type, record)}
@@ -290,7 +290,7 @@
          <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-full border border-slate-300 dark:border-slate-700 text-sm">Cancel</button>
          <button type="submit" id="modalSubmitBtn" class="px-4 py-2 rounded-full bg-gradient-to-br from-primary to-secondary text-white text-sm font-semibold">Update</button>
        </div>`;
-    
+
     modal.classList.remove('hidden');
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
@@ -306,13 +306,13 @@
   };
 
   // Attach this ONCE in the main scope, not inside the openAddModal function
-  document.getElementById('formModalBody').addEventListener('submit', function(e) {
+  document.getElementById('formModalBody').addEventListener('submit', function (e) {
     e.preventDefault(); // Prevents the browser from submitting and reloading
     if (!editingType) return;
 
     const submitBtn = document.getElementById('modalSubmitBtn');
     if (submitBtn.disabled) return; // Prevent multiple rapid clicks
-    
+
     submitBtn.disabled = true; // Disable button to prevent double clicks
     submitForm(editingType, editingId);
     submitBtn.disabled = false;
@@ -328,8 +328,8 @@
 
     if (type === 'user') {
       return inp('name', 'Full name', r.name || '') +
-             inp('email', 'Email', r.email || '', 'email') +
-             `<label class="block mb-3"><span class="text-sm font-medium mb-1 block">Role</span>
+        inp('email', 'Email', r.email || '', 'email') +
+        `<label class="block mb-3"><span class="text-sm font-medium mb-1 block">Role</span>
                 <select name="role" class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none">
                   ${['Admin', 'Editor', 'Viewer'].map((role) => `<option ${r.role === role ? 'selected' : ''}>${role}</option>`).join('')}
                 </select>
@@ -342,15 +342,15 @@
     }
     if (type === 'order') {
       return inp('customer', 'Customer', r.customer || '') +
-             inp('amount', 'Amount ($)', r.amount || '', 'number') +
-             `<label class="block mb-3"><span class="text-sm font-medium mb-1 block">Status</span>
+        inp('amount', 'Amount ($)', r.amount || '', 'number') +
+        `<label class="block mb-3"><span class="text-sm font-medium mb-1 block">Status</span>
                 <select name="status" class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none">
                   ${['Pending', 'Completed', 'Cancelled'].map((st) => `<option ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                 </select>
               </label>`;
     }
     return inp('name', 'Report name', r.name || '') +
-           `<label class="block mb-3"><span class="text-sm font-medium mb-1 block">Type</span>
+      `<label class="block mb-3"><span class="text-sm font-medium mb-1 block">Type</span>
               <select name="type" class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none">
                 ${['Sales', 'Analytics', 'Financial', 'Survey', 'Operations'].map((t) => `<option ${r.type === t ? 'selected' : ''}>${t}</option>`).join('')}
               </select>
@@ -429,36 +429,36 @@
   /* ---------- SEED ---------- */
   if (DB.get('users').length === 0) {
     DB.set('users', [
-      { id: 1, name: 'John Doe',    email: 'john@nexus.digital',  role: 'Admin',  status: 'Active',   joined: 'Jan 15, 2025' },
-      { id: 2, name: 'Sarah Miles', email: 'sarah@nexus.digital', role: 'Editor', status: 'Active',   joined: 'Feb 3, 2025'  },
-      { id: 3, name: 'Alex Kim',    email: 'alex@nexus.digital',  role: 'Viewer', status: 'Pending',  joined: 'Mar 10, 2025' },
-      { id: 4, name: 'Elena Rios',  email: 'elena@nexus.digital', role: 'Editor', status: 'Inactive', joined: 'Apr 22, 2025' },
+      { id: 1, name: 'John Doe', email: 'john@nexus.digital', role: 'Admin', status: 'Active', joined: 'Jan 15, 2025' },
+      { id: 2, name: 'Sarah Miles', email: 'sarah@nexus.digital', role: 'Editor', status: 'Active', joined: 'Feb 3, 2025' },
+      { id: 3, name: 'Alex Kim', email: 'alex@nexus.digital', role: 'Viewer', status: 'Pending', joined: 'Mar 10, 2025' },
+      { id: 4, name: 'Elena Rios', email: 'elena@nexus.digital', role: 'Editor', status: 'Inactive', joined: 'Apr 22, 2025' },
     ]);
     localStorage.setItem('nexus_users_nextId', 5);
   }
   if (DB.get('orders').length === 0) {
     DB.set('orders', [
-      { id: 1284, customer: 'John Doe',    amount: 245,  status: 'Completed', date: 'Today, 2:30 PM' },
-      { id: 1283, customer: 'Sarah Miles', amount: 89.5, status: 'Pending',   date: 'Today, 11:15 AM' },
-      { id: 1282, customer: 'Alex Kim',    amount: 1250, status: 'Completed', date: 'Yesterday, 4:45 PM' },
-      { id: 1281, customer: 'Elena Rios',  amount: 430,  status: 'Cancelled', date: 'Yesterday, 9:20 AM' },
+      { id: 1284, customer: 'John Doe', amount: 245, status: 'Completed', date: 'Today, 2:30 PM' },
+      { id: 1283, customer: 'Sarah Miles', amount: 89.5, status: 'Pending', date: 'Today, 11:15 AM' },
+      { id: 1282, customer: 'Alex Kim', amount: 1250, status: 'Completed', date: 'Yesterday, 4:45 PM' },
+      { id: 1281, customer: 'Elena Rios', amount: 430, status: 'Cancelled', date: 'Yesterday, 9:20 AM' },
     ]);
     localStorage.setItem('nexus_orders_nextId', 1285);
   }
   if (DB.get('reports').length === 0) {
     DB.set('reports', [
-      { id: 1, name: 'Q1 Sales Summary',   type: 'Sales',      generated: 'Apr 1, 2025',  status: 'Ready' },
-      { id: 2, name: 'User Growth Report', type: 'Analytics',  generated: 'Mar 28, 2025', status: 'Ready' },
-      { id: 3, name: 'Revenue Breakdown',  type: 'Financial',  generated: '-',            status: 'Generating' },
-      { id: 4, name: 'Customer Feedback',  type: 'Survey',     generated: 'Mar 25, 2025', status: 'Ready' },
-      { id: 5, name: 'Inventory Status',   type: 'Operations', generated: '-',            status: 'Failed' },
+      { id: 1, name: 'Q1 Sales Summary', type: 'Sales', generated: 'Apr 1, 2025', status: 'Ready' },
+      { id: 2, name: 'User Growth Report', type: 'Analytics', generated: 'Mar 28, 2025', status: 'Ready' },
+      { id: 3, name: 'Revenue Breakdown', type: 'Financial', generated: '-', status: 'Generating' },
+      { id: 4, name: 'Customer Feedback', type: 'Survey', generated: 'Mar 25, 2025', status: 'Ready' },
+      { id: 5, name: 'Inventory Status', type: 'Operations', generated: '-', status: 'Failed' },
     ]);
     localStorage.setItem('nexus_reports_nextId', 6);
   }
   if (DB.get('activity').length === 0) {
     DB.set('activity', [
       { text: 'Order <strong>#1284</strong> completed', time: 'Today, 2:35 PM' },
-      { text: 'User <strong>Alex Kim</strong> joined',  time: 'Today, 11:10 AM' },
+      { text: 'User <strong>Alex Kim</strong> joined', time: 'Today, 11:10 AM' },
       { text: 'Report <strong>Q1 Sales Summary</strong> ready', time: 'Yesterday' },
     ]);
   }
