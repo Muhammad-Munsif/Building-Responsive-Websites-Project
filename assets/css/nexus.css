@@ -1,7 +1,6 @@
 /* ============================================================
    nexus.css — Custom styles
    ============================================================ */
-
 /* Nav link */
 .nav-link {
   padding: 0.5rem 1rem;
@@ -12,16 +11,13 @@
   transition: all 0.2s ease;
   text-align: center;
 }
-
 .dark .nav-link {
   color: #cbd5e1;
 }
-
 .nav-link:hover {
   background: linear-gradient(135deg, #4361ee, #f72585);
   color: #fff;
 }
-
 /* Sidebar nav items */
 .nav-item {
   display: flex;
@@ -39,28 +35,23 @@
   background: transparent;
   cursor: pointer;
 }
-
 .nav-item i {
   width: 20px;
   text-align: center;
 }
-
 .nav-item:hover {
   background: rgba(255, 255, 255, .06);
   color: #fff;
 }
-
 .nav-item.active {
   background: linear-gradient(135deg, #4361ee, #f72585);
   color: #fff;
   box-shadow: 0 4px 12px rgba(67, 97, 238, .3);
 }
-
 .nav-item.active .bg-white\/10 {
   background: rgba(255, 255, 255, .2) !important;
   color: #fff;
 }
-
 /* FAQ */
 .faq-answer {
   max-height: 0;
@@ -69,23 +60,19 @@
   transform: translateY(-8px);
   transition: max-height .5s cubic-bezier(.22, 1, .36, 1), opacity .4s, transform .4s, padding .3s;
 }
-
 .faq-item.active {
   border-color: #4361ee;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
 }
-
 .faq-item.active .faq-answer {
   max-height: 300px;
   padding-bottom: 1.25rem;
   opacity: 1;
   transform: none;
 }
-
 .faq-item.active .faq-question i {
   transform: rotate(180deg);
 }
-
 /* Status Badges */
 .badge-status {
   display: inline-block;
@@ -95,22 +82,18 @@
   border-radius: 9999px;
   text-transform: capitalize;
 }
-
 .badge-status.success {
   background: rgba(6, 214, 160, .12);
   color: #059669;
 }
-
 .badge-status.warning {
   background: rgba(255, 190, 11, .14);
   color: #b45309;
 }
-
 .badge-status.danger {
   background: rgba(239, 71, 111, .12);
   color: #dc2626;
 }
-
 .dark .badge-status.success {
   color: #34d399;
 }
